@@ -21,7 +21,8 @@ func testTray(t *testing.T) *linuxTray {
 
 func layoutIDs(t *testing.T, l menuLayout) []int32 {
 	t.Helper()
-	ids := []int32{l.V0}
+	ids := make([]int32, 1, len(l.V2)+1)
+	ids[0] = l.V0
 	for _, c := range l.V2 {
 		var child menuLayout
 		if err := c.Store(&child); err != nil {
